@@ -231,6 +231,8 @@ private:
 /// Flag for parse only mode -- basically just forces restart to turn off
   bool doParseOnly=false;
 
+/// Timestep saved as double
+  double timestep=0.0;
 private:
 /// Forward declaration.
   ForwardDecl<TypesafePtr> stopFlag_fwd;
@@ -537,6 +539,8 @@ public:
   bool hasBeenInitialized() const ;
 /// Check if an action with the given name has been registered by default or LOADed
   bool checkAction(const std::string& action) const;
+/// Return timestep
+  double getTimestep() const ;
 };
 
 /////
@@ -625,6 +629,11 @@ bool PlumedMain::callErrorHandler(int code,const char* msg)const {
 inline
 bool PlumedMain::hasBeenInitialized() const {
   return initialized;
+}
+
+inline
+double PlumedMain::getTimestep() const {
+  return timestep;
 }
 
 
